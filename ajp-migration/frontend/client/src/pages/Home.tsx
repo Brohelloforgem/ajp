@@ -69,11 +69,33 @@ const leadershipDepartments = [
   { key: "peacemakers", number: "05", title: "Peacemakers", match: (text: string) => /peacemaker/i.test(text) },
 ];
 
+type LeaderItem = {
+  slug: string;
+  number: string;
+  name: string;
+  role: string;
+  bio: string;
+  portfolio: string;
+  photoUrl?: string;
+};
+
+function LeaderAvatar({ name, photoUrl, className = "" }: { name: string; photoUrl?: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  const src = photoUrl?.trim() || "";
+  useEffect(() => { setFailed(false); }, [src]);
+  const showPhoto = Boolean(src && !failed);
+  return (
+    <span className={`leader-initial ${className}${showPhoto ? " has-photo" : ""}`.trim()} aria-hidden="true">
+      {showPhoto ? <img className="leader-avatar-img" src={src} alt="" onError={() => setFailed(true)} /> : name.charAt(0)}
+    </span>
+  );
+}
+
 type InquiryStatus = { state: "sending" | "success" | "error"; message: string };
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [leaders, setLeaders] = useState(initialLeaders);
+  const [leaders, setLeaders] = useState<LeaderItem[]>(initialLeaders as LeaderItem[]);
   const [pressReleases, setPressReleases] = useState(initialPressReleases);
   const [announcements, setAnnouncements] = useState<Array<{id:number;title:string;message:string;linkUrl:string;linkLabel:string}>>([]);
   useEffect(() => {
@@ -254,7 +276,7 @@ export default function Home() {
                 {president && (
                   <a className="president-card" href={`/leadership/${president.slug}`} aria-label={`View ${president.name}, ${president.role}`}>
                     <div className="president-card-left">
-                      <span className="leader-initial president-initial" aria-hidden="true">{president.name.charAt(0)}</span>
+                      <LeaderAvatar name={president.name} photoUrl={president.photoUrl} className="president-initial" />
                       <div>
                         <span className="section-kicker section-kicker-light">PARTY PRESIDENT · {president.number}</span>
                         <h3>{president.name}</h3>
@@ -279,7 +301,7 @@ export default function Home() {
                         {section.members.map((leader, idx) => (
                           <a className="leader-row dept-member-row" href={`/leadership/${leader.slug}`} key={leader.slug} aria-label={`View ${leader.name}, ${section.title}`}>
                             <span className="leader-number">{String(idx + 1).padStart(2, "0")}</span>
-                            <span className="leader-initial" aria-hidden="true">{leader.name.charAt(0)}</span>
+                            <LeaderAvatar name={leader.name} photoUrl={leader.photoUrl} />
                             <span className="dept-member-info">
                               <strong>{leader.name}</strong>
                               <span className="leader-role">{leader.role}</span>
