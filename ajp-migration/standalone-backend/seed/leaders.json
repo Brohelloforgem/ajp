@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "ritesh-azad",
+    "number": "01",
+    "name": "Ritesh Azad",
+    "role": "Party President",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "akshit",
+    "number": "02",
+    "name": "Akshit",
+    "role": "Defence Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "animesh",
+    "number": "03",
+    "name": "Animesh",
+    "role": "Finance Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "aditya-thakur",
+    "number": "04",
+    "name": "Aditya Thakur",
+    "role": "Chief Adviser",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "uday",
+    "number": "05",
+    "name": "Uday",
+    "role": "Home Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "uday-bhalla",
+    "number": "06",
+    "name": "Uday Bhalla",
+    "role": "Foreign Affairs Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "aditya-soni",
+    "number": "07",
+    "name": "Aditya Soni",
+    "role": "Education Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "naitik-jain",
+    "number": "08",
+    "name": "Naitik Jain",
+    "role": "IT Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "arthav",
+    "number": "09",
+    "name": "Arthav",
+    "role": "Sports Minister",
+    "bio": "",
+    "portfolio": ""
+  },
+  {
+    "slug": "abhinav",
+    "number": "10",
+    "name": "Abhinav",
+    "role": "Vice President",
+    "bio": "",
+    "portfolio": ""
+  }
+]
