@@ -5,15 +5,36 @@ import NotFound from "./NotFound";
 
 const logo = "/images/ajp-emblem.png";
 
+type LeaderMember = {
+  slug: string;
+  number: string;
+  name: string;
+  role: string;
+  bio: string;
+  portfolio: string;
+  photoUrl?: string;
+};
+
 type MemberProfileProps = { slug: string };
 
 export default function MemberProfile({ slug }: MemberProfileProps) {
-  const [member, setMember] = useState(() => leaders.find((entry) => entry.slug === slug) ?? null);
+  const [member, setMember] = useState<LeaderMember | null>(
+    () => (leaders as LeaderMember[]).find((entry) => entry.slug === slug) ?? null
+  );
+  const [photoFailed, setPhotoFailed] = useState(false);
+
   useEffect(() => {
+    setPhotoFailed(false);
     const base = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
     fetch(`${base}/api/public/content`)
       .then((response) => { if (!response.ok) throw new Error("Content unavailable"); return response.json(); })
-      .then((data) => { if (Array.isArray(data.leaders)) setMember(data.leaders.find((entry: {slug:string}) => entry.slug === slug) ?? null); })
+      .then((data) => {
+        if (Array.isArray(data.leaders)) {
+          const matched = data.leaders.find((entry: LeaderMember) => entry.slug === slug) ?? null;
+          setMember(matched);
+          setPhotoFailed(false);
+        }
+      })
       .catch(() => {});
   }, [slug]);
 
@@ -21,6 +42,8 @@ export default function MemberProfile({ slug }: MemberProfileProps) {
 
   const biography = member.bio.trim();
   const portfolio = member.portfolio.trim();
+  const photoUrl = member.photoUrl?.trim() || "";
+  const showPhoto = Boolean(photoUrl && !photoFailed);
 
   return (
     <main className="member-profile-page">
@@ -48,10 +71,27 @@ export default function MemberProfile({ slug }: MemberProfileProps) {
           <p className="member-profile-intro">A member of the Azad Janta Party leadership. This page presents the role listed in AJP’s directory and provides space for an approved biography and further profile details.</p>
           <a className="text-link" href="mailto:jantapartyazad@gmail.com?subject=AJP%20leadership%20profile"><Mail size={15} /> Contact AJP about this profile <ArrowUpRight size={15} /></a>
         </div>
-        <div className="member-portrait-panel" aria-label={`Profile monogram for ${member.name}`}>
-          <div className="member-portrait-orbit member-portrait-orbit-one" />
-          <div className="member-portrait-orbit member-portrait-orbit-two" />
-          <div className="member-monogram">{member.name.trim().split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>
+        <div
+          className={`member-portrait-panel${showPhoto ? " has-photo" : ""}`}
+          aria-label={showPhoto ? `Portrait of ${member.name}` : `Profile monogram for ${member.name}`}
+        >
+          {showPhoto ? (
+            <>
+              <img
+                className="member-portrait-photo"
+                src={photoUrl}
+                alt={`Portrait of ${member.name}`}
+                onError={() => setPhotoFailed(true)}
+              />
+              <div className="member-portrait-scrim" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <div className="member-portrait-orbit member-portrait-orbit-one" />
+              <div className="member-portrait-orbit member-portrait-orbit-two" />
+              <div className="member-monogram">{member.name.trim().split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>
+            </>
+          )}
           <span className="portrait-caption">AJP <span>·</span> {member.number}</span>
           <img className="portrait-party-mark" src={logo} alt="" />
         </div>
@@ -74,7 +114,7 @@ export default function MemberProfile({ slug }: MemberProfileProps) {
           <p>{biography || "An official personal biography has not yet been provided. To keep this page accurate, we have not added unverified claims about personal background, education, experience or achievements."}</p>
           {portfolio && <div className="member-portfolio"><span>PORTFOLIO & RESPONSIBILITIES</span><p>{portfolio}</p></div>}
         </div>
-        <div className="member-accuracy-note"><ShieldCheck size={18} /><p><strong>Accuracy matters.</strong> Authorized administrators can update approved biography and portfolio information through the AJP admin dashboard.</p></div>
+        <div className="member-accuracy-note"><ShieldCheck size={18} /><p><strong>Accuracy matters.</strong> Authorized administrators can update approved biography, portfolio and portrait photo information through the AJP admin dashboard.</p></div>
       </section>
 
       <section className="member-next-step">
