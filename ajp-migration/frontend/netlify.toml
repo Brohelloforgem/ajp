@@ -1,6 +1,8 @@
 [build]
   command = "npm run build"
-  publish = "dist"
+  # Netlify resolves this from the repository root (the package directory is
+  # ajp-migration/frontend), while Vite writes its output to this package's dist/.
+  publish = "ajp-migration/frontend/dist"
 
 # React Router-style client-side routes should resolve to the Vite entry point.
 [[redirects]]
