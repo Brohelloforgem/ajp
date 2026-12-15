@@ -1,0 +1,18 @@
+{
+  "name": "azad-janta-party",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "ajp-migration/frontend",
+    "ajp-migration/standalone-backend"
+  ],
+  "scripts": {
+    "dev": "npm run build:frontend && npm run start:backend",
+    "build": "npm run build:frontend",
+    "build:frontend": "npm run build --workspace=ajp-migration/frontend",
+    "start:backend": "npm run start --workspace=ajp-migration/standalone-backend",
+    "start": "npm run start:backend",
+    "lint": "npm run check --workspace=ajp-migration/frontend"
+  }
+}

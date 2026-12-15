@@ -632,7 +632,3 @@ if (process.env.VERCEL !== '1') {
       process.exit(1);
     });
 }
-  ensureInitialized()
-    .then(() => app.listen(port, '0.0.0.0', () => console.log(`AJP independent backend listening on ${port}`)))
-    .catch(err => { console.error('Startup failed:', err); process.exit(1); });
-}
