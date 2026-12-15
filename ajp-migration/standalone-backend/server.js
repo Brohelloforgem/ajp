@@ -147,6 +147,12 @@ app.use(
 app.use(
   cors((req, cb) => {
     const reqOrigin = req.headers.origin ? req.headers.origin.replace(/\/$/, '') : '';
+    const isPublicReadRoute =
+      (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') &&
+      (req.path === '/api/public/content' || req.path === '/api/health');
+    if (isPublicReadRoute) {
+      return cb(null, { origin: true, credentials: false });
+    }
     const hosts = [
       req.headers['x-forwarded-host'],
       req.headers.host,
@@ -158,12 +164,11 @@ app.use(
       .filter(Boolean);
     const isSelfOrigin = hosts.some((h) => reqOrigin === `https://${h}` || reqOrigin === `http://${h}`);
     const allowed = !reqOrigin || frontendOrigins.length === 0 || frontendOrigins.includes(reqOrigin) || isSelfOrigin;
-    if (allowed) return cb(null, { origin: true, credentials: false });
-    return cb(null, { origin: false });
+    return cb(null, { origin: allowed, credentials: false });
   })
 );
 app.get('/favicon.ico', (_req, res) => res.status(204).end());
-app.use(express.json({ limit: '256kb' }));
+app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -429,13 +434,27 @@ const resourceConfig = {
   },
 };
 
+function normalizeLeaderPhotoUrl(raw) {
+  if (raw === undefined || raw === null) return undefined;
+  const val = String(raw).trim();
+  if (!val) return '';
+  if (
+    /^https?:\/\//i.test(val) ||
+    val.startsWith('/') ||
+    /^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(val)
+  ) {
+    return val.slice(0, 750000);
+  }
+  return '';
+}
+
 function normalizeResource(resource, body) {
   if (resource === 'leaders')
     return pick(
       {
         ...body,
         display_number: body.number ?? body.display_number,
-        photo_url: body.photoUrl ?? body.photo_url,
+        photo_url: normalizeLeaderPhotoUrl(body.photoUrl ?? body.photo_url),
         sort_order: body.sort_order === '' ? 0 : body.sort_order,
       },
       resourceConfig.leaders.fields
