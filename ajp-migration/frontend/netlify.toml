@@ -1,9 +1,0 @@
-[build]
-  command = "npm run build"
-  publish = "dist"
-
-# React Router-style client-side routes should resolve to the Vite entry point.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
