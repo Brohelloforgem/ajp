@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "ritesh-azad",
+    "number": "01",
+    "name": "Ritesh Azad",
+    "role": "Party President",
+    "bio": "",
+    "portfolio": "Office of the President"
+  },
+  {
+    "slug": "aditya-thakur",
+    "number": "02",
+    "name": "Aditya Thakur",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "ahyan",
+    "number": "03",
+    "name": "Ahyan",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "anirudh",
+    "number": "04",
+    "name": "Anirudh",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "harshit",
+    "number": "05",
+    "name": "Harshit",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "aaditya-guleria",
+    "number": "06",
+    "name": "Aaditya Guleria",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "aadish-guleria",
+    "number": "07",
+    "name": "Aadish Guleria",
+    "role": "Defence Dept.",
+    "bio": "",
+    "portfolio": "Defence Dept."
+  },
+  {
+    "slug": "naitik",
+    "number": "08",
+    "name": "Naitik",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "aarav-gandotra",
+    "number": "09",
+    "name": "Aarav Gandotra",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "akshit",
+    "number": "10",
+    "name": "Akshit",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "suryansh",
+    "number": "11",
+    "name": "Suryansh",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "uday-bhalla",
+    "number": "12",
+    "name": "Uday Bhalla",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "animesh",
+    "number": "13",
+    "name": "Animesh",
+    "role": "IT Dept.",
+    "bio": "",
+    "portfolio": "IT Dept."
+  },
+  {
+    "slug": "aditya-soni",
+    "number": "14",
+    "name": "Aditya Soni",
+    "role": "Education Dept.",
+    "bio": "",
+    "portfolio": "Education Dept."
+  },
+  {
+    "slug": "arthav",
+    "number": "15",
+    "name": "Arthav",
+    "role": "Education Dept.",
+    "bio": "",
+    "portfolio": "Education Dept."
+  },
+  {
+    "slug": "samrat-soni",
+    "number": "16",
+    "name": "Samrat Soni",
+    "role": "Education Dept.",
+    "bio": "",
+    "portfolio": "Education Dept."
+  },
+  {
+    "slug": "aarish-walia",
+    "number": "17",
+    "name": "Aarish Walia",
+    "role": "Education Dept.",
+    "bio": "",
+    "portfolio": "Education Dept."
+  },
+  {
+    "slug": "aaditya-rana",
+    "number": "18",
+    "name": "Aaditya Rana",
+    "role": "Education Dept.",
+    "bio": "",
+    "portfolio": "Education Dept."
+  },
+  {
+    "slug": "aditya-singh",
+    "number": "19",
+    "name": "Aditya Singh",
+    "role": "Sports Dept.",
+    "bio": "",
+    "portfolio": "Sports Dept."
+  },
+  {
+    "slug": "soumil",
+    "number": "20",
+    "name": "Soumil",
+    "role": "Sports Dept.",
+    "bio": "",
+    "portfolio": "Sports Dept."
+  },
+  {
+    "slug": "agra-sen",
+    "number": "21",
+    "name": "Agra Sen",
+    "role": "Sports Dept.",
+    "bio": "",
+    "portfolio": "Sports Dept."
+  },
+  {
+    "slug": "uday",
+    "number": "22",
+    "name": "Uday (+1)",
+    "role": "Sports Dept.",
+    "bio": "",
+    "portfolio": "Sports Dept."
+  },
+  {
+    "slug": "viren",
+    "number": "23",
+    "name": "Viren",
+    "role": "Sports Dept.",
+    "bio": "",
+    "portfolio": "Sports Dept."
+  },
+  {
+    "slug": "kanika",
+    "number": "24",
+    "name": "Kanika",
+    "role": "Peacemakers",
+    "bio": "",
+    "portfolio": "Peacemakers"
+  },
+  {
+    "slug": "lavanya",
+    "number": "25",
+    "name": "Lavanya",
+    "role": "Peacemakers",
+    "bio": "",
+    "portfolio": "Peacemakers"
+  },
+  {
+    "slug": "tanvi",
+    "number": "26",
+    "name": "Tanvi",
+    "role": "Peacemakers",
+    "bio": "",
+    "portfolio": "Peacemakers"
+  }
+]
